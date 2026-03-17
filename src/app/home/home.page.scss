@@ -1,0 +1,207 @@
+.todo-container {
+  padding: 16px;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr auto; // todo column takes all space, sidebar is auto width
+// optional spacing between todos and sidebar
+
+  position: relative;
+}
+
+.todos-column {
+  padding-right:50px; // leave space for the sidebar so todos don't go underneath
+}
+
+.sidebar-column {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  top: 100px; // optional to align with header
+}
+
+.todo-card {
+  --border-width: 0;
+  --inner-border-width: 0;
+  --highlight-height: 0;
+  --background: #f7f2fa; /* or transparent if you want app bg */
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 7px;
+  box-shadow: 0 2px 3px rgba(126, 126, 126, 0.565);
+  margin-bottom: 10px;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+
+.todo-card.important::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background-color: #81d2c0;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  opacity: 1;
+}
+
+.todo-card.finished {
+    --background: #c4c4c486;
+  opacity: 0.5;
+}
+
+.gray-checkbox {
+     --border-width: 1.2px;
+    --size: 10px;
+  --background: #989898;
+  --border-color: #545056;
+  --checkmark-color: #333;
+  margin-right: 12px;
+}
+
+.todo-input {
+  flex: 1;
+  font-size: 16px;
+  border: #333;
+  background: transparent;
+  color: #3c1f4d; 
+}
+
+.todo-input:focus {
+  outline: none;
+  border-bottom: 0px solid #ffffff;
+}
+
+ion-item-option {
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+ion-item-option[color="success"] {
+  color: white; /* Makes ✦ white */
+}
+
+ion-fab-button {
+  position: fixed;
+    bottom:20px;
+  right: 20px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  &:hover {
+    transform: scale(1.1);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.undo-feedback {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 100px;          // big symbol
+  font-weight: bold;
+  color: rgba(108, 74, 150, 0.2); // low opacity purple
+  pointer-events: none;     // allow clicks through
+  z-index: 9999;
+  transition: opacity 0.2s ease;
+}
+
+
+.undofab{
+  font-size: 23px
+}
+.title-left {
+  text-align: left;
+  padding-left: 30px; /* optional spacing from edge */
+  font-weight: 700;    /* keep bold */
+}
+
+.bookmark-sidebar {
+  position: fixed;
+  top: 180px;
+  right: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 20;
+}
+
+ion-fab-button.undofab {
+  bottom: 60px; /* raise it higher from bottom */
+  right: 10px; /* keep on right or change as needed */
+}
+
+.bookmark-btn {
+   transform: translateX(+20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 25px 0 0 25px; 
+  border: none;
+  background-color: #cfc4db;
+  color: white;
+  font-size: 20px;      /* smaller symbol */
+  cursor: pointer;
+  transition: transform 0.2s ease, width 0.3s ease, height 0.3s ease, font-size 0.3s ease;
+  overflow: hidden;
+  position: relative;
+
+  .tab-label {
+    margin-left: 10px;
+    opacity: 0;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+  }
+}
+
+.bookmark-btn.active {
+  transform: translateX(+7px);  /* slides a bit to left */
+  height: 50px;
+
+  .tab-label {
+    opacity: 1;
+  }
+
+ .complete-all-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+/* Force todo cards white in dark mode */
+.todo-card {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  color: #6c4a96 !important;
+}
+
+/* Input field background fix */
+ion-input,
+.todo-input {
+  --background: #ffffff !important;
+  background: transparent !important;
+  color: #6c4a96 !important;
+}
+
+/* Input container (ion-item) */
+ion-item {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+}
+ion-checkbox {
+  --background: #ffffff !important;
+}
+
+
+
+}

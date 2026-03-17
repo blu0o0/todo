@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">doThis</string>
+    <string name="title_activity_main">doThis</string>
+    <string name="package_name">do.this.proj</string>
+    <string name="custom_url_scheme">doThis.1001</string>
+</resources>

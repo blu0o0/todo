@@ -1,0 +1,123 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+//@import '@ionic/angular/css/palettes/dark.system.css';
+
+ion-content{
+    
+    --padding-top:env (safe-area-inset-top);
+    --padding-bottom: env(safe-area-inset-bottom);
+}
+/* Default for most text (small & cute) */
+body,
+ion-app,
+ion-content {
+  background-color: #ffffff;
+  --background: #ffffff;
+}
+:root {
+  --app-text-color: #6c4a96;
+}
+ion-item,
+ion-label,
+ion-input,
+ion-text,
+p,
+span,
+div {
+    color: var(--app-text-color);
+  font-size: 14px;
+  font-weight: 550;
+  font-family: var(--ion-font-family);
+}
+
+/* Make headers / toolbar titles bigger */
+ion-title,
+ion-header ion-title {
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Smaller, cute buttons */
+ion-button {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none; /* removes ALL CAPS (cuter look) */
+}
+
+/* Sticky gradient header */
+.gradient-header {
+  position: sticky;
+  top: 1;
+  z-index: 10;
+
+  color: rgb(230, 218, 223);
+}
+.complete-all-container {
+  display: flex;
+  justify-content: flex-end; /* aligns to the right */
+  margin-bottom: 8px;       /* space from todos */
+}
+
+.complete-all-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  max-width: 36px;
+  border-radius: 50%;
+  padding: 0;
+  transform: scale(0.4); /* or 0.4 if you want it smaller */
+}
+
+.help-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #a090a4bf; /* semi-transparent dark bg */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* above everything */
+  cursor: pointer;
+
+
+
+
+
+}

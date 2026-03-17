@@ -1,0 +1,213 @@
+<link
+  href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap"
+  rel="stylesheet">
+
+
+<ion-header>
+  <ion-toolbar [style.--background]="tabs[currentTab].color" class="gradient-header">
+    <ion-title class="title-left" (click)="editTabTitle(tabs[currentTab])">
+      {{ tabs[currentTab].title }}
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleBgEditor()">✧</ion-button>
+      <ion-button (click)="toggleHelpOverlay()">?</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+
+<!-- Help Overlay -->
+<div *ngIf="showHelpOverlay" class="help-overlay" (click)="toggleHelpOverlay()">
+  <img src="assets/Help.PNG" class="help-image" />
+</div>
+
+  <!-- Undo visual feedback -->
+  <div *ngIf="showUndoSymbol" class="undo-feedback">
+    {{ undoSymbol }}
+  </div>
+
+<div class="bg-editor" *ngIf="showBgEditor">
+  <p>Gradient Start Color:</p>
+  <color-sketch [(color)]="gradientStart"></color-sketch>
+
+  <p>Gradient End Color:</p>
+  <color-sketch [(color)]="gradientEnd"></color-sketch>
+
+  <ion-button expand="block" (click)="applyGradient()">
+    Apply Gradient
+  </ion-button>
+
+</div>
+
+  <!-- Main Grid Layout -->
+  <div class="main-grid">
+
+    <!-- Todos Column -->
+    <div class="todos-column">
+      <div class="todo-container">
+
+
+
+<!-- Input for new todo -->
+<ion-item>
+  <ion-label color="primary" position="floating"></ion-label>
+  <ion-input [(ngModel)]="newTodo" (keyup.enter)="addTodo()"></ion-input>
+</ion-item>
+
+<!-- Add Todo Button -->
+<ion-button
+  expand="block"
+  (click)="addTodo()"
+  [disabled]="!newTodo.trim()"
+  [style.--background]="currentTabConfig.color">
+  Add Todo
+</ion-button>
+
+<!-- Complete All container above todos -->
+<div class="complete-all-container">
+  <ion-button
+    class="complete-all-btn"
+    (click)="toggleCompleteAll()">✔
+    <ion-icon *ngIf="completeAllActive" name="checkmark-outline"></ion-icon>
+  </ion-button>
+</div>
+
+
+
+<!-- Todo List -->
+<ion-list>
+  <ion-item-sliding
+    *ngFor="let todo of todos"
+    #todoItem
+    (ionSwipe)="onSwipe($event, todo, todoItem)"
+    (ionDrag)="onDrag($event, todo, todoItem)"
+    (ionSlideDidClose)="onSlideDidClose(todo)">
+
+    <ion-item class="todo-card" [class.important]="todo.important" [class.finished]="todo.finished">
+      <ion-checkbox
+        class="gray-checkbox"
+        color="none"
+        slot="start"
+        [checked]="todo.finished"
+        (ionChange)="toggleTodo(todo)">
+      </ion-checkbox>
+
+      <ion-input
+        *ngIf="todo.editing"
+        class="todo-input"
+        [(ngModel)]="todo.text"
+        (blur)="finishEdit(todo)"
+        (keyup.enter)="finishEdit(todo)">
+      </ion-input>
+
+      <ion-label
+        *ngIf="!todo.editing"
+        [class.completed]="todo.finished"
+        (click)="editTodo(todo)">
+        {{ todo.text }}
+      </ion-label>
+    </ion-item>
+
+    <!-- Swipe options -->
+    <ion-item-options side="start">
+      <ion-item-option color="success" (click)="toggleImportant(todo); todoItem.close()">
+        ✦
+      </ion-item-option>
+    </ion-item-options>
+
+    <ion-item-options side="end">
+      <ion-item-option color="danger" (click)="removeTodo(todo); todoItem.close()">
+        ✖
+      </ion-item-option>
+    </ion-item-options>
+
+  </ion-item-sliding>
+</ion-list>
+
+
+      </div>
+    </div>
+
+    <!-- Bookmark Sidebar Column -->
+    <div class="sidebar-column">
+      <div class="bookmark-sidebar">
+        <button 
+          class="bookmark-btn" 
+          [style.background]="currentTab === 0 ? tabs[0].color : ''" 
+          color="primary"
+          [class.active]="currentTab === 0" 
+          (click)="switchTab(0)">☪</button>
+
+        <button 
+          class="bookmark-btn" 
+          [style.background]="currentTab === 1 ? tabs[1].color : ''" 
+          color="primary"
+          [class.active]="currentTab === 1" 
+          (click)="switchTab(1)">✧</button>
+
+        <button 
+          class="bookmark-btn" 
+          [style.background]="currentTab === 2 ? tabs[2].color : ''" 
+          color="primary"
+          [class.active]="currentTab === 2" 
+          (click)="switchTab(2)">✦</button>
+
+        <button 
+          class="bookmark-btn" 
+          [style.background]="currentTab === 3 ? tabs[3].color : ''" 
+          color="primary"
+          [class.active]="currentTab === 3" 
+          (click)="switchTab(3)">✩</button>
+
+                <button 
+          class="bookmark-btn" 
+          [style.background]="currentTab === 4 ? tabs[4].color : ''" 
+          color="primary"
+          [class.active]="currentTab === 4" 
+          (click)="switchTab(4)">★</button>
+          
+                         <button 
+          class="bookmark-btn" 
+          [style.background]="currentTab === 5 ? tabs[5].color : ''" 
+          color="primary"
+          [class.active]="currentTab === 5" 
+          (click)="switchTab(5)">☆</button>
+
+                         <button 
+          class="bookmark-btn" 
+          [style.background]="currentTab === 6 ? tabs[6].color : ''" 
+          color="primary"
+          [class.active]="currentTab === 6" 
+          (click)="switchTab(6)">✮</button>
+
+                         <button 
+          class="bookmark-btn" 
+          [style.background]="currentTab === 7 ? tabs[7].color : ''" 
+          color="primary"
+          [class.active]="currentTab === 7" 
+          (click)="switchTab(7)">✭</button>
+     
+     
+        </div>
+    </div>
+
+    <!-- Undo FAB -->
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+<ion-fab-button
+  class="undofab"
+  (click)="undoLastAction()"
+  [disabled]="undoStack.length === 0"
+  [style.--background]="currentTabConfig.color">
+  ↜
+</ion-fab-button>
+
+
+    </ion-fab>
+
+  </div>
+</ion-content>
+
+
